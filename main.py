@@ -50,6 +50,26 @@ def list_users(args, users):
     return False
 
 
+def add_project(args, users):
+    user = find_user(users, args.user)
+    user.add_project(Project(args.title, args.description, args.due))
+    print(f"Added project '{args.title}' to {user.name}")
+    return True
+
+
+def list_projects(args, users):
+    table = Table(title="Projects")
+    table.add_column("Owner")
+    table.add_column("Project")
+    table.add_column("Due")
+    for user in users:
+        if args.user and user.name.lower() != args.user.lower():
+            continue          # skip other users when --user is given
+        for p in user.projects:
+            table.add_row(user.name, str(p), p.due_date or "-")
+    console.print(table)
+    return False
+
 def build_parser():
     """Describe every command the program understands."""
     parser = argparse.ArgumentParser(description="Project tracker CLI")
@@ -64,6 +84,17 @@ def build_parser():
     p = sub.add_parser("list-users", help="show all users")
     p.set_defaults(func=list_users)
 
+    p = sub.add_parser("add-project", help="add a project to a user")
+    p.add_argument("--user", required=True)
+    p.add_argument("--title", required=True)
+    p.add_argument("--description", default="")
+    p.add_argument("--due", default="", help="YYYY-MM-DD")
+    p.set_defaults(func=add_project)
+
+    p = sub.add_parser("list-projects", help="show projects")
+    p.add_argument("--user", help="only this user's projects")
+    p.set_defaults(func=list_projects)
+ 
     return parser
 
 
