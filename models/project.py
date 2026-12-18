@@ -24,3 +24,14 @@ class Project:
     def __str__(self):
         done = sum(1 for t in self.tasks if t.is_complete)
         return f"{self.title} ({done}/{len(self.tasks)} tasks done)"
+
+    def to_dict(self):
+        return {"title": self.title,
+                "description": self.description,
+                "due_date": self.due_date,
+                "tasks": [task.to_dict() for task in self.tasks]}
+
+    @classmethod
+    def from_dict(cls, data):
+        tasks = [Task.from_dict(t) for t in data["tasks"]]
+        return cls(data["title"], data["description"], data["due_date"], tasks)
