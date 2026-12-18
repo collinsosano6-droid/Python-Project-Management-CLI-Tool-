@@ -52,6 +52,9 @@ def list_users(args, users):
 
 def add_project(args, users):
     user = find_user(users, args.user)
+    if args.due:
+        # This line raises ValueError if the date format is wrong
+        datetime.strptime(args.due, "%Y-%m-%d")
     user.add_project(Project(args.title, args.description, args.due))
     print(f"Added project '{args.title}' to {user.name}")
     return True
