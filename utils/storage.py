@@ -17,3 +17,9 @@ def load_users(filename=DATA_FILE):
     except (json.JSONDecodeError, KeyError):
         print("Warning: data file is damaged, starting with no data.")
         return []
+
+
+def save_users(users, filename=DATA_FILE):
+    """Write the list of User objects to the JSON file."""
+    with open(filename, "w") as file:
+        json.dump([u.to_dict() for u in users], file, indent=2)
