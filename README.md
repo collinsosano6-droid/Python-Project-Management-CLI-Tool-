@@ -124,3 +124,39 @@ Expected output of `list-tasks`:
 [x] Add parser -> Alex
 [ ] Write README -> Sam
 ```
+
+## Running the Tests
+With the virtual environment active, run this from the project folder:
+```bash
+pytest
+```
+The tests cover the classes (`test_models.py`), JSON saving and loading (`test_storage.py`),
+and the full command workflow including errors (`test_cli.py`). The tests use temporary files,
+so they never change your real `data/data.json`.
+
+## Error Handling
+The program prints a clear message instead of crashing when:
+- a user, project or task name cannot be found
+- you try to add a user that already exists
+- a due date is not in `YYYY-MM-DD` format
+- the data file is missing (the program starts with no data) or damaged (it warns you and starts with no data)
+
+Example:
+```
+$ python main.py add-project --user Ghost --title "X"
+Error: No user called 'Ghost'. Use add-user first.
+```
+
+## Known Issues
+- Project titles should be unique across all users, because task commands look a project up by title
+- A damaged data file is replaced with empty data the next time something is saved
+- There are no edit or delete commands yet
+
+## Future Improvements
+- Edit and delete commands for users, projects and tasks
+- A `Person` parent class for `User` to inherit from
+- Automatic ID numbers for each user, project and task
+- Logging to help with debugging
+
+## Author
+**Collins Osano**
