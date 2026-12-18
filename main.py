@@ -73,6 +73,18 @@ def list_projects(args, users):
     console.print(table)
     return False
 
+def search_projects(args, users):
+    word = args.query.lower()
+    table = Table(title=f"Projects matching '{args.query}'")
+    table.add_column("Owner")
+    table.add_column("Project")
+    for user in users:
+        for p in user.projects:
+            if word in p.title.lower() or word in p.description.lower():
+                table.add_row(user.name, str(p))
+    console.print(table)
+    return False
+
 def build_parser():
     """Describe every command the program understands."""
     parser = argparse.ArgumentParser(description="Project tracker CLI")
@@ -97,6 +109,10 @@ def build_parser():
     p = sub.add_parser("list-projects", help="show projects")
     p.add_argument("--user", help="only this user's projects")
     p.set_defaults(func=list_projects)
+
+    p = sub.add_parser("search-projects", help="search by keyword")
+    p.add_argument("--query", required=True)
+    p.set_defaults(func=search_projects)
  
     return parser
 
