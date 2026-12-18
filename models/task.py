@@ -19,3 +19,14 @@ class Task:
     def __str__(self):
         mark = "x" if self.is_complete else " "
         return f"[{mark}] {self.title}"
+
+    def to_dict(self):
+        """Turn the task into a dictionary so it can be saved as JSON."""
+        return {"title": self.title,
+                "assigned_to": self.assigned_to,
+                "status": self.status}
+
+    @classmethod
+    def from_dict(cls, data):
+        """Build a Task back from a dictionary loaded from JSON."""
+        return cls(data["title"], data["assigned_to"], data["status"])
