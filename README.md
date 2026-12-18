@@ -22,3 +22,17 @@ python main.py list-tasks --project "CLI Tool"
 python main.py complete-task --project "CLI Tool" --task "Add parser"
 ```
 Use `python main.py --help` to see all commands.
+
+## Features
+- Users own projects, projects own tasks
+- Saves and loads JSON; handles missing or damaged files
+- Pretty tables with `rich`
+
+## Tests
+```bash
+pytest
+```
+
+## Known issues
+- Project titles should be unique across all users
+- No edit or delete commands yet
