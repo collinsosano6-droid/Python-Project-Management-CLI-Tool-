@@ -85,6 +85,32 @@ def search_projects(args, users):
     console.print(table)
     return False
 
+def add_task(args, users):
+    user, project = find_project(users, args.project)
+    if args.assign:
+        find_user(users, args.assign)   # make sure the assignee exists
+    project.add_task(Task(args.title, args.assign))
+    print(f"Added task '{args.title}' to {project.title}")
+    return True
+
+
+def list_tasks(args, users):
+    user, project = find_project(users, args.project)
+    for task in project.tasks:
+        who = f" -> {task.assigned_to}" if task.assigned_to else ""
+        print(f"{task}{who}")
+    return False
+
+
+def complete_task(args, users):
+    user, project = find_project(users, args.project)
+    task = project.find_task(args.task)
+    if task is None:
+        raise ValueError(f"No task called '{args.task}'.")
+    task.complete()
+    print(f"Completed '{task.title}'")
+    return True
+
 def build_parser():
     """Describe every command the program understands."""
     parser = argparse.ArgumentParser(description="Project tracker CLI")
@@ -113,7 +139,22 @@ def build_parser():
     p = sub.add_parser("search-projects", help="search by keyword")
     p.add_argument("--query", required=True)
     p.set_defaults(func=search_projects)
- 
+
+    p = sub.add_parser("add-task", help="add a task to a project")
+    p.add_argument("--project", required=True)
+    p.add_argument("--title", required=True)
+    p.add_argument("--assign", default="", help="user to assign")
+    p.set_defaults(func=add_task)
+
+    p = sub.add_parser("list-tasks", help="show a project's tasks")
+    p.add_argument("--project", required=True)
+    p.set_defaults(func=list_tasks)
+
+    p = sub.add_parser("complete-task", help="mark a task complete")
+    p.add_argument("--project", required=True)
+    p.add_argument("--task", required=True)
+    p.set_defaults(func=complete_task)
+
     return parser
 
 

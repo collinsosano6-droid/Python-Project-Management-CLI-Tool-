@@ -1,14 +1,1 @@
-[
-  {
-    "name": "Alex",
-    "email": "alex@example.com",
-    "projects": [
-      {
-        "title": "CLI Tool",
-        "description": "",
-        "due_date": "2026-12-31",
-        "tasks": []
-      }
-    ]
-  }
-]
+[]
