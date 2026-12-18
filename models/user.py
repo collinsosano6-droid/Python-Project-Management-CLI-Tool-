@@ -22,3 +22,13 @@ class User:
 
     def __str__(self):
         return f"{self.name} ({len(self.projects)} projects)"
+
+    def to_dict(self):
+        return {"name": self.name,
+                "email": self.email,
+                "projects": [p.to_dict() for p in self.projects]}
+
+    @classmethod
+    def from_dict(cls, data):
+        projects = [Project.from_dict(p) for p in data["projects"]]
+        return cls(data["name"], data["email"], projects)
