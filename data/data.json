@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "name": "Alex",
+    "email": "alex@example.com",
+    "projects": []
+  }
+]
